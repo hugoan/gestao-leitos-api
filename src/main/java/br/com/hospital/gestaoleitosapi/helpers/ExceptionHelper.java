@@ -15,16 +15,4 @@ public class ExceptionHelper {
     public RecursoNaoEncontradoException recursoNaoEncontrado(ErrorCode errorCode, Object... args) {
         return new RecursoNaoEncontradoException(errorCode, args);
     }
-
-    public NegocioException negocioComCausa(Throwable cause, ErrorCode errorCode, Object... args) {
-        return new NegocioException(errorCode, cause, args);
-    }
-
-    public RecursoNaoEncontradoException recursoNaoEncontradoComCausa(
-            Throwable cause,
-            ErrorCode errorCode,
-            Object... args
-    ) {
-        return new RecursoNaoEncontradoException(errorCode, cause, args);
-    }
 }
