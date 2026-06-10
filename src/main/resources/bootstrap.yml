@@ -1,0 +1,54 @@
+poupex:
+  microservice:
+    swagger:
+      version: @project.version@
+      title: @project.name@
+      description: "@project.description@"
+      contact:
+        name: @developer.name@
+        email: @developer.email@
+---
+spring:
+  main:
+    banner-mode: off
+    allow-bean-definition-overriding: true
+  mvc:
+    locale: pt_BR
+    locale-resolver: fixed
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+---
+spring:
+  profiles: local
+  application:
+    name: @project.name@
+  cloud:
+    config:
+      enabled: false
+---
+spring:
+  profiles: "!local"
+  application:
+    name: ${APP_NAME}
+  cloud:
+    config:
+      enabled: true
+      name: @project.name@
+      uri: ${SPRING_CONFIG_URI}
+      username: ${SPRING_CONFIG_USER}
+      password: ${SPRING_CONFIG_PASSWORD}
+      profile: ${SPRING_PROFILES_ACTIVE}
+      fail-fast: true
+---
+health:
+  config:
+    enabled: false
+---
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 10000
+        readTimeout: 30000
