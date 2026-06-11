@@ -1,12 +1,3 @@
-poupex:
-  microservice:
-    swagger:
-      version: @project.version@
-      title: @project.name@
-      description: "@project.description@"
-      contact:
-        name: @developer.name@
-        email: @developer.email@
 ---
 spring:
   main:
